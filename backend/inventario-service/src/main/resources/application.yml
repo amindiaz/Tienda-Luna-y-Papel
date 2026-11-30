@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: inventario-service
+  config:
+    import: "optional:file:./.env[.properties],optional:file:../.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PUERTO:5433}/luna_inventario
+    username: ${DB_USUARIO:luna}
+    password: ${DB_CLAVE}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${URL_AUTH:http://127.0.0.1:8081}/.well-known/jwks.json
+          issuer-uri: luna-y-papel-auth
+
+server:
+  port: 8083
+  address: 127.0.0.1
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  descripcion: "Existencias por producto, reservas de los pedidos e historial de movimientos."
+  clave-interna: ${CLAVE_INTERNA}
+  stock-inicial: true
