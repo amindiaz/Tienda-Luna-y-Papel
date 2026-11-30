@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: productos-service
+  config:
+    import: "optional:file:./.env[.properties],optional:file:../.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PUERTO:5433}/luna_productos
+    username: ${DB_USUARIO:luna}
+    password: ${DB_CLAVE}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${URL_AUTH:http://127.0.0.1:8081}/.well-known/jwks.json
+          issuer-uri: luna-y-papel-auth
+
+server:
+  port: 8082
+  address: 127.0.0.1
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  descripcion: "Catálogo de la papelería: productos y categorías."
+  url-inventario: ${URL_INVENTARIO:http://127.0.0.1:8083}
+  clave-interna: ${CLAVE_INTERNA}
