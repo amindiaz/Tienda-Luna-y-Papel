@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: pedidos-service
+  datasource:
+    url: jdbc:h2:mem:pedidos;MODE=PostgreSQL
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://127.0.0.1:1/jwks.json
+app:
+  descripcion: pruebas
+  url-productos: http://127.0.0.1:1
+  url-inventario: http://127.0.0.1:1
+  clave-interna: clave-de-prueba

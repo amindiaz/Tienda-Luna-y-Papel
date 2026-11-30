@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: pedidos-service
+  config:
+    import: "optional:file:./.env[.properties],optional:file:../.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PUERTO:5433}/luna_pedidos
+    username: ${DB_USUARIO:luna}
+    password: ${DB_CLAVE}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${URL_AUTH:http://127.0.0.1:8081}/.well-known/jwks.json
+          issuer-uri: luna-y-papel-auth
+
+server:
+  port: 8084
+  address: 127.0.0.1
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  descripcion: "Pedidos: calcula el total con el precio del catálogo, reserva stock y controla los estados."
+  url-productos: ${URL_PRODUCTOS:http://127.0.0.1:8082}
+  url-inventario: ${URL_INVENTARIO:http://127.0.0.1:8083}
+  clave-interna: ${CLAVE_INTERNA}
