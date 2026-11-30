@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import Boton from "./Boton";
 import Mensaje from "./Mensaje";
 import { validarPedido } from "../utils/validacionesPedido";
@@ -14,35 +15,52 @@ const datosVacios = {
   comentario: "",
 };
 
-function FormularioPedido({ productos, productoInicial = "" }) {
-  const [datos, setDatos] = useState({ ...datosVacios, producto: productoInicial });
+function FormularioPedido({ productos, productoInicial = "", usuario = null, confirmarPedido }) {
+  const datosIniciales = { ...datosVacios, nombre: usuario?.nombre ?? "", correo: usuario?.correo ?? "" };
+  const [datos, setDatos] = useState({ ...datosIniciales, producto: productoInicial });
   const [intentoEnvio, setIntentoEnvio] = useState(false);
   const [total, setTotal] = useState(null);
+  const [resultado, setResultado] = useState(null);
+  const [confirmando, setConfirmando] = useState(false);
 
   const errores = intentoEnvio ? validarPedido(datos, productos) : {};
   const hayErrores = Object.keys(errores).length > 0;
 
+  function olvidarResultado() {
+    setTotal(null);
+    setResultado(null);
+  }
+
   function cambiarCampo(evento) {
     const { name, value } = evento.target;
     setDatos({ ...datos, [name]: value });
-    setTotal(null);
+    olvidarResultado();
   }
 
   function enviar(evento) {
     evento.preventDefault();
     setIntentoEnvio(true);
-    const erroresActuales = validarPedido(datos, productos);
-    if (Object.keys(erroresActuales).length > 0) {
-      setTotal(null);
+    olvidarResultado();
+    if (Object.keys(validarPedido(datos, productos)).length > 0) {
       return;
     }
     setTotal(calcularTotal(productos, datos.producto, datos.cantidad));
   }
 
+  async function confirmar() {
+    setConfirmando(true);
+    const respuesta = await confirmarPedido(datos);
+    setConfirmando(false);
+    setResultado(respuesta);
+    if (respuesta.ok) {
+      setTotal(null);
+    }
+  }
+
   function limpiar() {
-    setDatos(datosVacios);
+    setDatos(datosIniciales);
     setIntentoEnvio(false);
-    setTotal(null);
+    olvidarResultado();
   }
 
   function claseCampo(nombreCampo) {
@@ -51,6 +69,7 @@ function FormularioPedido({ productos, productoInicial = "" }) {
     }
     return intentoEnvio ? "campo campo-valido" : "campo";
   }
+
   return (
     <form className="border-t-[6px] border-dorado bg-white p-6" onSubmit={enviar} noValidate>
       <div className="mb-4">
@@ -59,6 +78,7 @@ function FormularioPedido({ productos, productoInicial = "" }) {
           type="text"
           id="nombre"
           name="nombre"
+          maxLength={80}
           className={claseCampo("nombre")}
           value={datos.nombre}
           onChange={cambiarCampo}
@@ -76,6 +96,7 @@ function FormularioPedido({ productos, productoInicial = "" }) {
           type="email"
           id="correo"
           name="correo"
+          maxLength={120}
           className={claseCampo("correo")}
           value={datos.correo}
           onChange={cambiarCampo}
@@ -131,6 +152,7 @@ function FormularioPedido({ productos, productoInicial = "" }) {
         <textarea
           id="comentario"
           name="comentario"
+          maxLength={300}
           className="campo"
           rows="3"
           value={datos.comentario}
@@ -148,10 +170,31 @@ function FormularioPedido({ productos, productoInicial = "" }) {
         {hayErrores && <Mensaje tipo="error">Revisa los campos marcados.</Mensaje>}
         {total !== null && (
           <Mensaje tipo="exito">
-            Total: <strong>{formatearPesos(total)}</strong>. Por ahora solo calculamos el total:
-            no se cobra nada, no te enviamos un correo y el pedido no queda guardado.
+            Total: <strong>{formatearPesos(total)}</strong>. En línea no se cobra nada y el pedido queda
+            registrado solo cuando lo confirmas.
           </Mensaje>
         )}
+        {total !== null && usuario && (
+          <button type="button" className="boton" onClick={confirmar} disabled={confirmando}>
+            {confirmando ? "Registrando..." : "Confirmar pedido"}
+          </button>
+        )}
+        {total !== null && !usuario && (
+          <p>
+            Para registrar el pedido,{" "}
+            <Link href={"/ingresar?volver=" + encodeURIComponent("/pedido?producto=" + datos.producto)}>
+              ingresa con tu cuenta
+            </Link>
+            .
+          </p>
+        )}
+        {resultado?.ok && (
+          <Mensaje tipo="exito">
+            Pedido N.º {resultado.numero} registrado por <strong>{formatearPesos(resultado.total)}</strong>.{" "}
+            <Link href="/mis-pedidos">Ver mis pedidos</Link>
+          </Mensaje>
+        )}
+        {resultado && !resultado.ok && <Mensaje tipo="error">{resultado.mensaje}</Mensaje>}
       </div>
     </form>
   );
