@@ -1,0 +1,125 @@
+
+Documentación Swagger
+  OK    AUTH: /v3/api-docs (200)
+        11 operaciones documentadas
+  OK    AUTH: Swagger UI (200)
+  OK    PRODUCTOS: /v3/api-docs (200)
+        10 operaciones documentadas
+  OK    PRODUCTOS: Swagger UI (200)
+  OK    INVENTARIO: /v3/api-docs (200)
+        9 operaciones documentadas
+  OK    INVENTARIO: Swagger UI (200)
+  OK    PEDIDOS: /v3/api-docs (200)
+        8 operaciones documentadas
+  OK    PEDIDOS: Swagger UI (200)
+  OK    CONTACTO: /v3/api-docs (200)
+        5 operaciones documentadas
+  OK    CONTACTO: Swagger UI (200)
+
+Autenticación, roles y tokens
+  OK    llave pública publicada (200)
+  OK    JWKS no expone la llave privada
+  OK    login de los tres roles
+  OK    clave incorrecta (401)
+  OK    registro (201)
+  OK    el registro siempre crea CLIENTE
+  OK    correo repetido (409)
+  OK    contraseña débil (400)
+  OK    /yo con token (200)
+  OK    /yo sin token (401)
+  OK    token con el rol alterado (401)
+  OK    renovar token (200)
+  OK    la renovación entrega un token distinto
+        (esperando 11 s para superar la gracia de la rotación)
+  OK    reusar un token ya rotado (401)
+  OK    tras el reuso se cierran las demás sesiones (401)
+  OK    cerrar sesión (204)
+  OK    no se puede renovar tras cerrar sesión (401)
+
+Usuarios (CRUD)
+  OK    vendedor no administra usuarios (403)
+  OK    listar (200)
+  OK    crear (201)
+  OK    ver (200)
+  OK    editar y desactivar (200)
+  OK    cuenta desactivada no entra (401)
+  OK    no eliminarse a sí mismo (409)
+  OK    eliminar (204)
+  OK    ya no existe (404)
+  OK    cuenta bloqueada tras 5 intentos (401)
+
+Productos y categorías (CRUD)
+  OK    catálogo público (200)
+  OK    los cuatro productos originales tienen stock
+  OK    crear sin token (401)
+  OK    cliente no crea (403)
+  OK    vendedor no crea (403)
+  OK    crear (201)
+  OK    nombre repetido (409)
+  OK    precio no válido (400)
+  OK    ver (200)
+  OK    editar (200)
+  OK    el precio cambió
+  OK    crear categoría (201)
+  OK    ver categoría (200)
+  OK    renombrar categoría (200)
+  OK    listar categorías (200)
+  OK    no borrar categoría con productos (409)
+  OK    borrar categoría vacía (204)
+
+Inventario (CRUD y llamadas internas)
+  OK    cliente no ve el inventario (403)
+  OK    vendedor lista (200)
+  OK    crear stock (201)
+  OK    stock repetido (409)
+  OK    ajustar (200)
+  OK    cantidad negativa (400)
+  OK    vendedor no elimina (403)
+  OK    interno sin clave (401)
+  OK    interno con clave falsa (401)
+  OK    un token de ADMIN no sirve en lo interno (403)
+
+Pedidos (CRUD, lógica de negocio e integración entre servicios)
+  OK    pedir sin sesión (401)
+  OK    crear (201)
+  OK    el total lo calcula el servidor (3 × 2500)
+  OK    el stock baja de 12 a 9
+  OK    producto inexistente (400)
+  OK    cantidad fuera de rango (400)
+  OK    mis pedidos (200)
+  OK    cliente no lista todos (403)
+  OK    vendedor lista todos (200)
+  OK    otro cliente no lo ve (403)
+  OK    editar cantidad (200)
+  OK    el stock se ajusta a 7
+  OK    cliente no cambia estados (403)
+  OK    salto de estado no permitido (409)
+  OK    pasar a preparación (200)
+  OK    cliente ya no puede cancelar (409)
+  OK    vendedor cancela (200)
+  OK    al cancelar vuelve el stock a 12
+  OK    ajustar a 2 unidades (200)
+  OK    stock insuficiente (409)
+  OK    segundo pedido (201)
+  OK    vendedor no elimina pedidos (403)
+  OK    admin elimina (204)
+  OK    al eliminar un pedido activo vuelve el stock
+  OK    admin elimina el cancelado (204)
+  OK    movimientos del producto (200)
+  OK    eliminar producto (204)
+  OK    producto ya no existe (404)
+  OK    su stock también se borró (404)
+  OK    borrar su categoría (204)
+
+Contacto (CRUD)
+  OK    enviar sin sesión (201)
+  OK    mensaje muy corto (400)
+  OK    anónimo no lee (401)
+  OK    cliente no lee (403)
+  OK    vendedor lista (200)
+  OK    ver (200)
+  OK    marcar respondido (200)
+  OK    vendedor no elimina (403)
+  OK    admin elimina (204)
+
+Resultado: 103 correctas, 0 fallidas
