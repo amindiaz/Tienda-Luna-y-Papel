@@ -1,17 +1,13 @@
 import Link from "next/link";
-
-const enlaces = [
-  { ruta: "/", texto: "Inicio" },
-  { ruta: "/productos", texto: "Productos" },
-  { ruta: "/pedido", texto: "Pedido" },
-];
+import { enlacesMenu } from "../utils/permisos";
 
 const claseBase = "flex min-h-11 items-center px-4 py-2 font-bold no-underline";
 
-function Menu({ rutaActual, alElegir }) {
+// El menú muestra solo lo que el rol del usuario puede abrir.
+function Menu({ rutaActual, usuario = null, alElegir }) {
   return (
-    <ul className="flex flex-col md:flex-row">
-      {enlaces.map((enlace) => {
+    <ul className="flex flex-col lg:flex-row">
+      {enlacesMenu(usuario).map((enlace) => {
         const activo = enlace.ruta === rutaActual;
         return (
           <li key={enlace.ruta}>

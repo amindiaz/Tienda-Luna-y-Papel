@@ -6,3 +6,4 @@ coverage
 .claude
 
 api/datos.json
+.env.local

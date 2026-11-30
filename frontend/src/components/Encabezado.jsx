@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import Menu from "./Menu";
 
-function Encabezado({ rutaActual }) {
+function Encabezado({ rutaActual, usuario = null, cerrarSesion }) {
   const [menuAbierto, setMenuAbierto] = useState(false);
 
   return (
@@ -22,7 +22,7 @@ function Encabezado({ rutaActual }) {
         </Link>
         <button
           type="button"
-          className="min-h-11 min-w-11 cursor-pointer rounded border border-white px-3 font-bold md:hidden"
+          className="min-h-11 min-w-11 cursor-pointer rounded border border-white px-3 font-bold lg:hidden"
           aria-controls="menu-principal"
           aria-expanded={menuAbierto}
           aria-label="Mostrar u ocultar el menú"
@@ -30,9 +30,24 @@ function Encabezado({ rutaActual }) {
         >
           Menú
         </button>
-        <div id="menu-principal" className={menuAbierto ? "block w-full md:w-auto" : "hidden w-full md:block md:w-auto"}>
-          <Menu rutaActual={rutaActual} alElegir={() => setMenuAbierto(false)} />
+        <div id="menu-principal" className={menuAbierto ? "block w-full lg:w-auto" : "hidden w-full lg:block lg:w-auto"}>
+          <Menu rutaActual={rutaActual} usuario={usuario} alElegir={() => setMenuAbierto(false)} />
         </div>
+        {usuario && (
+          <div className="flex w-full flex-wrap items-center justify-end gap-3 border-t border-white/40 pt-2">
+            <span>
+              Sesión de <strong>{usuario.nombre}</strong> ({usuario.rol})
+            </span>
+            <form action={cerrarSesion}>
+              <button
+                type="submit"
+                className="min-h-11 cursor-pointer rounded border border-white px-3 font-bold hover:bg-dorado hover:text-black"
+              >
+                Cerrar sesión
+              </button>
+            </form>
+          </div>
+        )}
       </nav>
     </header>
   );
