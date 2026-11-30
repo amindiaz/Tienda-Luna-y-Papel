@@ -1,7 +1,7 @@
 import { render, screen, cleanup } from "@testing-library/react";
 import ListaProductos from "../src/components/ListaProductos";
 import TarjetaProducto from "../src/components/TarjetaProducto";
-import productos from "../api/productos.json";
+import productos from "./datos/productos.json";
 
 QUnit.module("Productos (propiedades)", (hooks) => {
   hooks.afterEach(cleanup);

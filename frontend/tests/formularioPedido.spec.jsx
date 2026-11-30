@@ -1,6 +1,6 @@
 import { render, screen, fireEvent, cleanup } from "@testing-library/react";
 import FormularioPedido from "../src/components/FormularioPedido";
-import productos from "../api/productos.json";
+import productos from "./datos/productos.json";
 
 function escribir(etiqueta, valor) {
   fireEvent.change(screen.getByLabelText(etiqueta), { target: { value: valor } });
@@ -49,7 +49,7 @@ QUnit.module("Formulario de pedido (estado, validación y resultado)", (hooks) =
     assert.ok(screen.getByText("Selecciona un producto."));
   });
 
-  QUnit.test("9. un formulario válido muestra el total correcto y el aviso de que no se cobra ni se guarda nada", (assert) => {
+  QUnit.test("9. un formulario válido muestra el total correcto y el aviso de que en línea no se cobra nada", (assert) => {
     llenarDatosCorrectos();
     pulsarCalcular();
 
