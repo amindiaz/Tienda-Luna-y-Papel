@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: auth-service
+  config:
+    import: "optional:file:./.env[.properties],optional:file:../.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PUERTO:5433}/luna_auth
+    username: ${DB_USUARIO:luna}
+    password: ${DB_CLAVE}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+server:
+  port: 8081
+  address: 127.0.0.1
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  descripcion: "Registro, inicio de sesión, tokens JWT (acceso y renovación) y administración de usuarios con roles."
+  jwt:
+    emisor: luna-y-papel-auth
+    minutos: ${JWT_MINUTOS:15}
+    refresco-dias: ${REFRESCO_DIAS:7}
+    gracia-segundos: 10
+    archivo-llave: claves/jwt-llave.json
+  intentos:
+    maximo: 5
+    bloqueo-minutos: 5
+  usuarios-iniciales:
+    admin-correo: ${ADMIN_CORREO:}
+    admin-clave: ${ADMIN_CLAVE:}
+    vendedor-correo: ${VENDEDOR_CORREO:}
+    vendedor-clave: ${VENDEDOR_CLAVE:}
+    cliente-correo: ${CLIENTE_CORREO:}
+    cliente-clave: ${CLIENTE_CLAVE:}

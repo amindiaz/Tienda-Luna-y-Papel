@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: auth-service
+  datasource:
+    url: jdbc:h2:mem:auth;MODE=PostgreSQL
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+app:
+  descripcion: pruebas
+  jwt:
+    emisor: luna-y-papel-auth
+    minutos: 15
+    refresco-dias: 7
+    gracia-segundos: 0
+    archivo-llave: ""
+  intentos:
+    maximo: 3
+    bloqueo-minutos: 5
+  usuarios-iniciales:
+    admin-correo: admin@prueba.cl
+    admin-clave: Admin.Prueba1
