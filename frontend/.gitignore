@@ -1,0 +1,8 @@
+node_modules
+.next
+coverage
+*.log
+*.zip
+.claude
+
+api/datos.json
