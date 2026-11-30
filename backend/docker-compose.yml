@@ -1,0 +1,24 @@
+name: luna-y-papel
+
+services:
+  base-datos:
+    image: postgres:17-alpine
+    container_name: luna-y-papel-db
+    environment:
+      POSTGRES_USER: ${DB_USUARIO:-luna}
+      POSTGRES_PASSWORD: ${DB_CLAVE:?Falta DB_CLAVE. Copia .env.example como .env}
+      POSTGRES_DB: postgres
+    ports:
+      - "127.0.0.1:${DB_PUERTO:-5433}:5432"
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+      - ./docker/crear-bases.sql:/docker-entrypoint-initdb.d/crear-bases.sql:ro
+    healthcheck:
+      # -h 127.0.0.1: durante la inicialización PostgreSQL no escucha por TCP, así no da "listo" antes de tiempo.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ${DB_USUARIO:-luna} -d luna_contacto"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  datos-postgres:

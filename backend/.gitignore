@@ -1,0 +1,10 @@
+target/
+logs/
+.env
+claves/
+*.zip
+*.log
+.idea/
+.vscode/
+*.iml
+.claude/
