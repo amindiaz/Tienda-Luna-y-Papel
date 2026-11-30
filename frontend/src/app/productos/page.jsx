@@ -1,6 +1,6 @@
 import ListaProductos from "../../components/ListaProductos";
 import Mensaje from "../../components/Mensaje";
-import { obtenerProductos } from "../../utils/api";
+import { obtenerProductos } from "../../servidor/backend";
 
 export default async function Productos() {
   const productos = await obtenerProductos();
@@ -16,7 +16,7 @@ export default async function Productos() {
       <section className="px-4 py-8 md:px-8 md:py-12">
         {productos === null && (
           <Mensaje tipo="error">
-            No se pudieron cargar los productos. Inicia la API con npm run api en otra terminal.
+            No se pudieron cargar los productos. Revisa que los microservicios estén encendidos.
           </Mensaje>
         )}
         {productos !== null && productos.length === 0 && <p>Por ahora no hay productos disponibles.</p>}
